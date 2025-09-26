@@ -8,8 +8,8 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'genkit';
+import {googleAI} from '@genkit-ai/googleai';
 
 const ArticleSchema = z.object({
   title: z.string().describe('The title of the news article.'),
@@ -25,8 +25,6 @@ const GetHealthNewsOutputSchema = z.object({
 });
 export type GetHealthNewsOutput = z.infer<typeof GetHealthNewsOutputSchema>;
 
-const searchTool = googleAI.googleSearch();
-
 export async function getHealthNews(): Promise<GetHealthNewsOutput> {
   return getHealthNewsFlow();
 }
@@ -34,7 +32,7 @@ export async function getHealthNews(): Promise<GetHealthNewsOutput> {
 const prompt = ai.definePrompt({
   name: 'getHealthNewsPrompt',
   output: {schema: GetHealthNewsOutputSchema},
-  tools: [searchTool],
+  tools: [googleAI.googleSearchTool],
   prompt: `You are a health and wellness news aggregator. Your task is to provide a list of 5 recent and relevant health news articles from today. For each article, provide a title, a one-paragraph summary, and the source URL. The topics should be diverse and interesting to a general audience. Use the search tool to find the latest articles.`,
 });
 

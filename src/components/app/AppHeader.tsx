@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/symptom-checker', label: 'Symptom Checker' },
   { href: '/health-feed', label: 'Health Feed' },
   { href: '/schedule', label: 'My Schedule' },
+  { href: '/dashboard', label: 'Dashboard' },
 ];
 
 export function AppHeader() {
