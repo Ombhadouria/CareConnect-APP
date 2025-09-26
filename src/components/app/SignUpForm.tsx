@@ -10,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { useTransition } from 'react';
 import Link from 'next/link';
+import { useAuth } from '@/context/AuthContext';
 
 const formSchema = z.object({
     name: z.string().min(2, 'Name must be at least 2 characters.'),
@@ -20,6 +21,7 @@ const formSchema = z.object({
 export default function SignUpForm() {
     const router = useRouter();
     const { toast } = useToast();
+    const { login } = useAuth();
     const [isPending, startTransition] = useTransition();
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -32,14 +34,15 @@ export default function SignUpForm() {
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        startTransition(async () => {
+        startTransition(() => {
             // NOTE: This is a mock signup. In a real app, you'd call an auth service.
             console.log('Signup attempt:', values);
+            login();
             toast({
                 title: 'Account Created!',
                 description: 'Welcome to CareConnect!',
             });
-            router.push('/dashboard');
+            router.replace('/dashboard');
         });
     }
 
@@ -90,7 +93,7 @@ export default function SignUpForm() {
             </Button>
             <div className="text-center text-sm text-muted-foreground">
                 Already have an account?{' '}
-                <Link href="/login" className="text-primary hover:underline">
+                <Link href="/" className="text-primary hover:underline">
                     Login
                 </Link>
             </div>

@@ -1,6 +1,7 @@
 import ScheduleView from '@/components/app/ScheduleView';
+import withAuth from '@/components/app/withAuth';
 
-export default function SchedulePage() {
+function SchedulePage() {
   return (
     <div className="space-y-8">
       <div className="text-center">
@@ -11,3 +12,5 @@ export default function SchedulePage() {
     </div>
   );
 }
+
+export default withAuth(SchedulePage);

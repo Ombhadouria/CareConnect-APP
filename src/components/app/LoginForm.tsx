@@ -10,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { useTransition } from 'react';
 import Link from 'next/link';
+import { useAuth } from '@/context/AuthContext';
 
 const formSchema = z.object({
   email: z.string().email('Please enter a valid email address.'),
@@ -19,6 +20,7 @@ const formSchema = z.object({
 export default function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
+  const { login } = useAuth();
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -30,14 +32,15 @@ export default function LoginForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    startTransition(async () => {
+    startTransition(() => {
       // NOTE: This is a mock login. In a real app, you'd call an auth service.
       console.log('Login attempt:', values);
+      login();
       toast({
         title: 'Login Successful!',
         description: 'Welcome back!',
       });
-      router.push('/dashboard');
+      router.replace('/doctors');
     });
   }
 

@@ -1,7 +1,8 @@
 import SymptomChecker from '@/components/app/SymptomChecker';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import withAuth from '@/components/app/withAuth';
 
-export default function SymptomCheckerPage() {
+function SymptomCheckerPage() {
   return (
     <div className="space-y-8 max-w-2xl mx-auto">
         <div className="text-center">
@@ -23,3 +24,5 @@ export default function SymptomCheckerPage() {
     </div>
   );
 }
+
+export default withAuth(SymptomCheckerPage);

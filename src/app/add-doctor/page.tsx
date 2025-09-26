@@ -1,7 +1,8 @@
 import AddDoctorForm from '@/components/app/AddDoctorForm';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import withAuth from '@/components/app/withAuth';
 
-export default function AddDoctorPage() {
+function AddDoctorPage() {
   return (
     <div className="space-y-8 max-w-2xl mx-auto">
       <div className="text-center">
@@ -25,3 +26,5 @@ export default function AddDoctorPage() {
     </div>
   );
 }
+
+export default withAuth(AddDoctorPage);

@@ -8,8 +8,9 @@ import Link from 'next/link';
 import { Calendar, User, BarChart, Clock } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { Loader2 } from 'lucide-react';
+import withAuth from '@/components/app/withAuth';
 
-export default function DashboardPage() {
+function DashboardPage() {
   const { appointments, isLoading } = useAppointments();
 
   if (isLoading) {
@@ -83,3 +84,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+export default withAuth(DashboardPage);

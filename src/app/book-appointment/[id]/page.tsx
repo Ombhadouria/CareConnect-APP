@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation';
 import BookingForm from '@/components/app/BookingForm';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import withAuth from '@/components/app/withAuth';
 
-export default function BookAppointmentPage({ params }: { params: { id: string } }) {
+function BookAppointmentPage({ params }: { params: { id: string } }) {
   const doctor = doctors.find(d => d.id === params.id);
 
   if (!doctor) {
@@ -41,3 +42,5 @@ export function generateStaticParams() {
     id: doctor.id,
   }));
 }
+
+export default withAuth(BookAppointmentPage);
