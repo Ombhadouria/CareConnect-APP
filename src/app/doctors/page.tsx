@@ -1,4 +1,4 @@
-import { doctors, specializations } from '@/lib/doctors';
+import { specializations } from '@/lib/doctors';
 import DoctorList from '@/components/app/DoctorList';
 import withAuth from '@/components/app/withAuth';
 
@@ -9,7 +9,7 @@ function DoctorsPage() {
         <h1 className="text-4xl font-bold font-headline text-primary">Find a Doctor</h1>
         <p className="text-muted-foreground mt-2 text-lg">Your trusted partner in finding healthcare in Indore.</p>
       </div>
-      <DoctorList allDoctors={doctors} allSpecializations={specializations} />
+      <DoctorList allSpecializations={specializations} />
     </div>
   );
 }

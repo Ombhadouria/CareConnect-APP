@@ -9,29 +9,6 @@ import { z } from 'zod';
 const symptomSchema = z.string().min(10, "Please describe your symptoms in at least 10 characters.");
 const videoSchema = z.string().url("Invalid video URL.");
 
-const doctorProfileSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters.'),
-  specialization: z.string({ required_error: 'Please select a specialization.' }),
-  subSpecialization: z.string().min(2, 'Sub-specialization must be at least 2 characters.'),
-  contact: z.string().regex(/^\d{3}-\d{3}-\d{4}$/, 'Please enter a valid phone number (e.g., 123-456-7890).'),
-  imageUrl: z.string().url('Please enter a valid image URL.'),
-  imageHint: z.string().min(2, 'Image hint must be at least 2 characters.'),
-});
-
-export async function addDoctorProfile(data: unknown) {
-  const validation = doctorProfileSchema.safeParse(data);
-  if (!validation.success) {
-    throw new Error(validation.error.errors.map(e => e.message).join(', '));
-  }
-  
-  // In a real application, you would save this to a database.
-  // For this demo, we can't modify the source files directly.
-  // The new doctor will not be persisted.
-  console.log('New doctor profile submitted:', validation.data);
-  return { success: true, doctor: validation.data };
-}
-
-
 export async function getDoctorSuggestion(symptoms: string) {
   const validation = symptomSchema.safeParse(symptoms);
   if (!validation.success) {

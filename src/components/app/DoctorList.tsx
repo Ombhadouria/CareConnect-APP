@@ -1,30 +1,17 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import type { Doctor } from '@/lib/types';
 import DoctorCard from './DoctorCard';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { doctors as staticDoctors, specializations as staticSpecializations } from '@/lib/doctors';
+import { specializations as staticSpecializations } from '@/lib/doctors';
+import { useDoctors } from '@/hooks/use-appointments';
+import { Loader2 } from 'lucide-react';
 
-const DOCTORS_STORAGE_KEY = 'indoreCareDoctors';
 
-
-export default function DoctorList({ allSpecializations }: { allDoctors: Doctor[], allSpecializations: string[] }) {
+export default function DoctorList({ allSpecializations }: { allSpecializations: string[] }) {
   const [selectedSpecialization, setSelectedSpecialization] = useState('All');
-  const [allDoctors, setAllDoctors] = useState<Doctor[]>(staticDoctors);
-
-  useEffect(() => {
-    const storedDoctors = localStorage.getItem(DOCTORS_STORAGE_KEY);
-    if (storedDoctors) {
-      try {
-        setAllDoctors(JSON.parse(storedDoctors));
-      } catch (e) {
-        console.error("Failed to parse doctors from storage", e);
-        setAllDoctors(staticDoctors);
-      }
-    }
-  }, []);
-
+  const { doctors: allDoctors, isLoading } = useDoctors();
 
   const filteredDoctors = useMemo(() => {
     if (selectedSpecialization === 'All') {
@@ -32,6 +19,14 @@ export default function DoctorList({ allSpecializations }: { allDoctors: Doctor[
     }
     return allDoctors.filter(doctor => doctor.specialization === selectedSpecialization);
   }, [allDoctors, selectedSpecialization]);
+
+  if (isLoading) {
+    return (
+        <div className="flex justify-center items-center py-20">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+    )
+  }
 
   return (
     <div className="space-y-6">

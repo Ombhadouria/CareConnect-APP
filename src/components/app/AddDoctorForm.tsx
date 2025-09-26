@@ -10,8 +10,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useTransition } from 'react';
-import { addDoctorProfile } from '@/app/actions';
 import { specializations } from '@/lib/doctors';
+import { useDoctors } from '@/hooks/use-appointments';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
@@ -26,6 +26,7 @@ export default function AddDoctorForm() {
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
+  const { addDoctor } = useDoctors();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -39,14 +40,14 @@ export default function AddDoctorForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    startTransition(async () => {
+    startTransition(() => {
       try {
-        await addDoctorProfile(values);
+        addDoctor(values);
         toast({
           title: 'Profile Created!',
           description: `Dr. ${values.name}'s profile has been added.`,
         });
-        router.push('/');
+        router.push('/doctors');
       } catch (error) {
         toast({
           title: 'Error',
