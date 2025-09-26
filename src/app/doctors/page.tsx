@@ -1,3 +1,6 @@
+
+'use client';
+
 import { specializations } from '@/lib/doctors';
 import DoctorList from '@/components/app/DoctorList';
 import withAuth from '@/components/app/withAuth';

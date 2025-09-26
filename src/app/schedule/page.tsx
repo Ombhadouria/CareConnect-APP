@@ -1,3 +1,6 @@
+
+'use client';
+
 import ScheduleView from '@/components/app/ScheduleView';
 import withAuth from '@/components/app/withAuth';
 

@@ -1,3 +1,6 @@
+
+'use client';
+
 import HealthFeed from '@/components/app/HealthFeed';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import withAuth from '@/components/app/withAuth';

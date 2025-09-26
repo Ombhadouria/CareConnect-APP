@@ -1,15 +1,33 @@
+
+'use client';
+
 import { doctors } from '@/lib/doctors';
 import { notFound } from 'next/navigation';
 import BookingForm from '@/components/app/BookingForm';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import withAuth from '@/components/app/withAuth';
+import { useEffect, useState } from 'react';
+import type { Doctor } from '@/lib/types';
+import { useDoctors } from '@/hooks/use-appointments';
 
 function BookAppointmentPage({ params }: { params: { id: string } }) {
-  const doctor = doctors.find(d => d.id === params.id);
+  const { doctors, isLoading } = useDoctors();
+  const [doctor, setDoctor] = useState<Doctor | undefined>(undefined);
 
-  if (!doctor) {
-    notFound();
+  useEffect(() => {
+    if (!isLoading) {
+      const foundDoctor = doctors.find(d => d.id === params.id);
+      if (foundDoctor) {
+        setDoctor(foundDoctor);
+      } else {
+        notFound();
+      }
+    }
+  }, [isLoading, doctors, params.id]);
+
+  if (isLoading || !doctor) {
+    return <div>Loading...</div>;
   }
 
   return (
@@ -37,10 +55,11 @@ function BookAppointmentPage({ params }: { params: { id: string } }) {
   );
 }
 
-export function generateStaticParams() {
-  return doctors.map(doctor => ({
-    id: doctor.id,
-  }));
-}
+// This function is not used in client components but we will keep it for reference
+// export function generateStaticParams() {
+//   return doctors.map(doctor => ({
+//     id: doctor.id,
+//   }));
+// }
 
 export default withAuth(BookAppointmentPage);

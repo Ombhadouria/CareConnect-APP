@@ -1,3 +1,6 @@
+
+'use client';
+
 import AddDoctorForm from '@/components/app/AddDoctorForm';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import withAuth from '@/components/app/withAuth';

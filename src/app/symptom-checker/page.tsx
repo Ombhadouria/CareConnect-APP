@@ -1,3 +1,6 @@
+
+'use client';
+
 import SymptomChecker from '@/components/app/SymptomChecker';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import withAuth from '@/components/app/withAuth';
