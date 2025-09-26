@@ -1,4 +1,3 @@
-
 'use client';
 
 import { doctors } from '@/lib/doctors';

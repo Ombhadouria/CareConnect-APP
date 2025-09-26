@@ -1,4 +1,3 @@
-
 'use client';
 
 import AddDoctorForm from '@/components/app/AddDoctorForm';

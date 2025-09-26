@@ -1,4 +1,3 @@
-
 'use client';
 
 import HealthFeed from '@/components/app/HealthFeed';

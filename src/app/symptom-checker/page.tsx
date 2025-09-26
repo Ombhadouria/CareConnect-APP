@@ -1,4 +1,3 @@
-
 'use client';
 
 import SymptomChecker from '@/components/app/SymptomChecker';

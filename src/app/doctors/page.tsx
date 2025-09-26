@@ -1,4 +1,3 @@
-
 'use client';
 
 import { specializations } from '@/lib/doctors';

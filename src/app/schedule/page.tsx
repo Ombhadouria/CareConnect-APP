@@ -1,4 +1,3 @@
-
 'use client';
 
 import ScheduleView from '@/components/app/ScheduleView';
