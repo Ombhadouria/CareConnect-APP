@@ -17,7 +17,7 @@ function HealthFeedPage() {
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="font-headline">Today's Health News</CardTitle>
+          <CardTitle className="font-headline">This Week's Health News</CardTitle>
           <CardDescription>
             Catch up on the latest updates in the world of health, powered by AI.
           </CardDescription>

@@ -33,7 +33,7 @@ const prompt = ai.definePrompt({
   name: 'getHealthNewsPrompt',
   output: {schema: GetHealthNewsOutputSchema},
   tools: [googleAI.googleSearchTool],
-  prompt: `You are a health and wellness news aggregator. Your task is to provide a list of 5 recent and relevant health news articles from today. For each article, provide a title, a one-paragraph summary, and the source URL. The topics should be diverse and interesting to a general audience. Use the search tool to find the latest articles.`,
+  prompt: `You are a health and wellness news aggregator. Your task is to provide a list of 5 recent and relevant health news articles from this week. For each article, provide a title, a one-paragraph summary, and the source URL. The topics should be diverse and interesting to a general audience. Use the search tool to find the latest articles.`,
 });
 
 const getHealthNewsFlow = ai.defineFlow(
