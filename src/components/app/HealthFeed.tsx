@@ -25,7 +25,11 @@ export default function HealthFeed() {
     startTransition(async () => {
       try {
         const result = await getHealthNews();
-        setNews(result.articles);
+        if (result && result.articles) {
+          setNews(result.articles);
+        } else {
+          setNews([]);
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : 'An unexpected error occurred.');
       }
