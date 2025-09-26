@@ -56,25 +56,21 @@ export default function DoctorList({ allSpecializations }: { allSpecializations:
     );
   };
   
-  const { doctorsWithDistance, filteredDoctors } = useMemo(() => {
-    const doctorsWithDist = userLocation
-      ? allDoctors.map(doctor => ({
-          ...doctor,
-          distance: getDistance(userLocation, doctor),
-        }))
-      : allDoctors.map(d => ({ ...d, distance: undefined }));
+  const filteredDoctors = useMemo(() => {
+    const doctorsWithDistance = allDoctors.map(doctor => ({
+      ...doctor,
+      distance: userLocation ? getDistance(userLocation, doctor) : undefined,
+    }));
     
-    const filtered = doctorsWithDist.filter(doctor => 
+    return doctorsWithDistance.filter(doctor => 
       selectedSpecialization === 'All' || doctor.specialization === selectedSpecialization
     );
-
-    return { doctorsWithDistance: doctorsWithDist, filteredDoctors: filtered };
   }, [allDoctors, selectedSpecialization, userLocation]);
 
   const nearbyDoctors = useMemo(() => {
     if (!userLocation) return null;
 
-    const near = filteredDoctors.filter(d => d.distance! <= 10).sort((a,b) => a.distance! - b.distance!);
+    const near = filteredDoctors.filter(d => d.distance! >= 1 && d.distance! <= 10).sort((a,b) => a.distance! - b.distance!);
     const mid = filteredDoctors.filter(d => d.distance! > 10 && d.distance! <= 30).sort((a,b) => a.distance! - b.distance!);
     const far = filteredDoctors.filter(d => d.distance! > 30 && d.distance! <= 50).sort((a,b) => a.distance! - b.distance!);
 
@@ -99,7 +95,7 @@ export default function DoctorList({ allSpecializations }: { allSpecializations:
         </div>
       ) : (
         <div className="text-center py-12">
-          <p className="text-muted-foreground">No doctors found for the selected criteria.</p>
+          <p className="text-muted-foreground">No doctors found for the selected criteria in this range.</p>
         </div>
       )
   );
@@ -128,7 +124,7 @@ export default function DoctorList({ allSpecializations }: { allSpecializations:
         <Accordion type="multiple" defaultValue={['near', 'mid']} className="w-full space-y-4">
            <AccordionItem value="near" className="border rounded-lg px-4">
             <AccordionTrigger className="hover:no-underline">
-              <h3 className="text-lg font-semibold">Within 10 km ({nearbyDoctors.near.length})</h3>
+              <h3 className="text-lg font-semibold">1 km - 10 km ({nearbyDoctors.near.length})</h3>
             </AccordionTrigger>
             <AccordionContent>
               {renderDoctorList(nearbyDoctors.near)}
