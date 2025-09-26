@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useCallback, useContext } from 'react';
@@ -22,7 +23,9 @@ export function useUserHook() {
     try {
       const storedUser = localStorage.getItem(USER_PROFILE_STORAGE_KEY);
       if (storedUser) {
-        setUser(JSON.parse(storedUser));
+        // Ensure all fields are present, falling back to defaults if not
+        const parsedUser = JSON.parse(storedUser);
+        setUser({ ...defaultUser, ...parsedUser });
       } else {
         setUser(defaultUser);
         localStorage.setItem(USER_PROFILE_STORAGE_KEY, JSON.stringify(defaultUser));
@@ -37,18 +40,13 @@ export function useUserHook() {
 
   const updateUser = useCallback((updatedProfile: Partial<UserProfile>) => {
     try {
-      // When updating, we need to handle both the current state and the stored user
-      const currentStoredUserRaw = localStorage.getItem(USER_PROFILE_STORAGE_KEY);
-      const currentStoredUser = currentStoredUserRaw ? JSON.parse(currentStoredUserRaw) : defaultUser;
-      
-      const newProfile = { ...currentStoredUser, ...updatedProfile };
-      
+      const newProfile = { ...user, ...updatedProfile };
       setUser(newProfile);
       localStorage.setItem(USER_PROFILE_STORAGE_KEY, JSON.stringify(newProfile));
     } catch (error) {
       console.error('Failed to save user profile to localStorage', error);
     }
-  }, []);
+  }, [user]);
 
   return { user, updateUser, isLoading };
 }

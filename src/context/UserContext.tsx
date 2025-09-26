@@ -2,7 +2,7 @@
 'use client';
 
 import React, { createContext, ReactNode } from 'react';
-import { useUser as useUserHook } from '@/hooks/useUser';
+import { useUserHook } from '@/hooks/useUser';
 import type { UserProfile } from '@/lib/types';
 
 interface UserContextType {

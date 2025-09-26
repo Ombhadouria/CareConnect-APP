@@ -3,7 +3,6 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import type { UserProfile } from '@/lib/types';
-import { useUser } from '@/hooks/useUser';
 
 interface AuthContextType {
   isAuthenticated: boolean;
@@ -21,9 +20,7 @@ const USER_PROFILE_STORAGE_KEY = 'careconnectUserProfile';
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const { updateUser } = useUser();
-
-
+  
   useEffect(() => {
     try {
       const storedAuth = localStorage.getItem(AUTH_KEY);
@@ -40,16 +37,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = (user: Partial<UserProfile>) => {
     setIsAuthenticated(true);
     localStorage.setItem(AUTH_KEY, JSON.stringify(true));
-    updateUser(user);
-    // Also save the user profile for login persistence
     localStorage.setItem(USER_PROFILE_STORAGE_KEY, JSON.stringify(user));
   };
 
   const logout = () => {
     setIsAuthenticated(false);
     localStorage.removeItem(AUTH_KEY);
-    // Optionally clear user profile on logout
-    // localStorage.removeItem(USER_PROFILE_STORAGE_KEY);
+    // Do not remove user profile on logout so login details persist.
   };
 
   return (
