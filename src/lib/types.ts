@@ -2,6 +2,7 @@ export type Doctor = {
   id: string;
   name: string;
   specialization: string;
+  subSpecialization: string;
   contact: string;
   imageUrl: string;
   imageHint: string;

@@ -10,10 +10,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { Button } from '../ui/button';
 
 interface NewsArticle {
   title: string;
   summary: string;
+  url: string;
 }
 
 export default function HealthFeed() {
@@ -67,7 +69,10 @@ export default function HealthFeed() {
                     </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 text-muted-foreground">
-                   {article.summary}
+                   <p>{article.summary}</p>
+                   <Button variant="link" asChild className="p-0 h-auto">
+                        <a href={article.url} target="_blank" rel="noopener noreferrer">Read more</a>
+                   </Button>
                 </AccordionContent>
             </AccordionItem>
             ))}

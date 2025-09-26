@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Stethoscope, Phone } from 'lucide-react';
 import type { Doctor } from '@/lib/types';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -22,7 +22,10 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
         </Avatar>
         <div className="flex-1">
           <CardTitle className="font-headline text-xl">{doctor.name}</CardTitle>
-          <Badge variant="secondary" className="mt-1">{doctor.specialization}</Badge>
+          <div className="flex flex-wrap gap-1 mt-1">
+            <Badge variant="secondary">{doctor.specialization}</Badge>
+            <Badge variant="outline">{doctor.subSpecialization}</Badge>
+          </div>
         </div>
       </CardHeader>
       <CardContent className="flex-grow space-y-2">
