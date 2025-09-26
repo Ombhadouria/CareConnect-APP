@@ -26,21 +26,32 @@ export default function LoginForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      email: 'test@example.com',
+      password: 'password123',
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     startTransition(() => {
       // NOTE: This is a mock login. In a real app, you'd call an auth service.
-      console.log('Login attempt:', values);
-      login();
-      toast({
-        title: 'Login Successful!',
-        description: 'Welcome back!',
-      });
-      router.replace('/doctors');
+      const mockEmail = 'test@example.com';
+      const mockPassword = 'password123';
+
+      if (values.email === mockEmail && values.password === mockPassword) {
+        console.log('Login attempt:', values);
+        login();
+        toast({
+          title: 'Login Successful!',
+          description: 'Welcome back!',
+        });
+        router.replace('/doctors');
+      } else {
+        toast({
+          title: 'Login Failed',
+          description: 'Incorrect email or password. Please try again.',
+          variant: 'destructive',
+        });
+      }
     });
   }
 
