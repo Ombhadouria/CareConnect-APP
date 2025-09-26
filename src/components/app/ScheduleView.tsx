@@ -4,7 +4,7 @@ import { useAppointments } from '@/hooks/use-appointments';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { format, isWithin24Hours, parseISO } from 'date-fns';
+import { format, parseISO, isWithinInterval, addHours } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Calendar, Clock, Trash2, Loader2, BellRing } from 'lucide-react';
 import {
@@ -32,7 +32,7 @@ export default function ScheduleView() {
         .filter(appt => !appt.reminderShown)
         .find(appt => {
             const apptDate = parseISO(appt.date);
-            return isWithin24Hours(apptDate, now) && apptDate > now;
+            return isWithinInterval(apptDate, { start: now, end: addHours(now, 24) });
         });
 
       if (upcoming) {
