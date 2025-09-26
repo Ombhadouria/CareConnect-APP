@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Stethoscope, Phone } from 'lucide-react';
+import { Stethoscope, Phone, MapPin } from 'lucide-react';
 import type { Doctor } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -10,9 +10,10 @@ import VideoSummary from './VideoSummary';
 
 interface DoctorCardProps {
   doctor: Doctor;
+  distance?: number;
 }
 
-export default function DoctorCard({ doctor }: DoctorCardProps) {
+export default function DoctorCard({ doctor, distance }: DoctorCardProps) {
   return (
     <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
       <CardHeader className="flex-row items-center gap-4">
@@ -29,6 +30,13 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
         </div>
       </CardHeader>
       <CardContent className="flex-grow space-y-2">
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <MapPin className="h-4 w-4 text-accent" />
+          <span>{doctor.city}</span>
+          {distance !== undefined && (
+             <Badge variant="default" className="ml-auto">{`${distance.toFixed(1)} km away`}</Badge>
+          )}
+        </div>
         <div className="flex items-center gap-2 text-muted-foreground">
           <Phone className="h-4 w-4 text-accent" />
           <span>{doctor.contact}</span>

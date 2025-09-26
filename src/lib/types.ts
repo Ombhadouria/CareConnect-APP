@@ -7,6 +7,9 @@ export type Doctor = {
   imageUrl: string;
   imageHint: string;
   videoUrl?: string;
+  latitude: number;
+  longitude: number;
+  city: string;
 };
 
 export type Appointment = {

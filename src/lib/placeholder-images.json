@@ -107,6 +107,54 @@
       "imageUrl": "https://images.unsplash.com/photo-1663182107973-abb58c2c13e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZG9jdG9yJTIwcGh5c2ljaWFufGVufDB8fHx8MTc1ODg3ODk1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "doctor physician",
       "description": "Dr. Anita Sharma"
+    },
+    {
+      "id": "doc19",
+      "imageUrl": "https://images.unsplash.com/photo-1612531385446-f7e6d131e1d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkb2N0b3IlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg4MDMwMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor portrait",
+      "description": "Dr. Rajesh Kumar - Delhi"
+    },
+    {
+      "id": "doc20",
+      "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGRvY3RvcnxlbnwwfHx8fDE3NTg4MTE1OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman doctor",
+      "description": "Dr. Priya Sharma - Mumbai"
+    },
+    {
+      "id": "doc21",
+      "imageUrl": "https://images.unsplash.com/photo-1758691463393-a2aa9900af8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkb2N0b3IlMjBzbWlsaW5nfGVufDB8fHx8MTc1ODc4NjQwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor smiling",
+      "description": "Dr. Amit Patel - Bangalore"
+    },
+    {
+      "id": "doc22",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwaHlzaWNpYW58ZW58MHx8fHwxNzU4ODc4MTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "physician",
+      "description": "Dr. Sneha Reddy - Hyderabad"
+    },
+    {
+      "id": "doc23",
+      "imageUrl": "https://images.unsplash.com/photo-1562673462-877b3612cbea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWRpY2FsJTIwcHJvZmVzc2lvbmFsfGVufDB8fHx8MTc1ODgyNDc3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical professional",
+      "description": "Dr. Vikram Singh - Chennai"
+    },
+    {
+      "id": "doc24",
+      "imageUrl": "https://images.unsplash.com/photo-1640876777002-badf6aee5bcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdXJnZW9ufGVufDB8fHx8MTc1ODg3ODEzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "surgeon",
+      "description": "Dr. Anjali Bose - Kolkata"
+    },
+    {
+      "id": "doc25",
+      "imageUrl": "https://images.unsplash.com/photo-1659353887977-c310d90c751a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkb2N0b3IlMjBjYXJkaW9sb2dpc3R8ZW58MHx8fHwxNzU4ODc4OTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor cardiologist",
+      "description": "Dr. Rohan Gupta - Pune"
+    },
+    {
+      "id": "doc26",
+      "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGRvY3RvcnxlbnwwfHx8fDE3NTg4MTE1OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman doctor",
+      "description": "Dr. Meera Iyer - Ahmedabad"
     }
   ]
 }

@@ -17,6 +17,9 @@ const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
   specialization: z.string({ required_error: 'Please select a specialization.' }),
   subSpecialization: z.string().min(2, 'Sub-specialization must be at least 2 characters.'),
+  city: z.string().min(2, 'City must be at least 2 characters.'),
+  latitude: z.coerce.number(),
+  longitude: z.coerce.number(),
   contact: z.string().regex(/^\d{3}-\d{3}-\d{4}$/, 'Please enter a valid phone number (e.g., 123-456-7890).'),
   imageUrl: z.string().url('Please enter a valid image URL.'),
   imageHint: z.string().min(2, 'Image hint must be at least 2 characters.'),
@@ -33,6 +36,9 @@ export default function AddDoctorForm() {
     defaultValues: {
       name: '',
       subSpecialization: '',
+      city: '',
+      latitude: 0,
+      longitude: 0,
       contact: '',
       imageUrl: '',
       imageHint: '',
@@ -111,6 +117,48 @@ export default function AddDoctorForm() {
             )}
           />
         </div>
+        <FormField
+          control={form.control}
+          name="city"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>City</FormLabel>
+              <FormControl>
+                <Input placeholder="e.g., Mumbai" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+           <FormField
+            control={form.control}
+            name="latitude"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Latitude</FormLabel>
+                <FormControl>
+                  <Input type="number" placeholder="e.g., 19.0760" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+           <FormField
+            control={form.control}
+            name="longitude"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Longitude</FormLabel>
+                <FormControl>
+                  <Input type="number" placeholder="e.g., 72.8777" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
         <FormField
           control={form.control}
           name="contact"
