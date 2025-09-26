@@ -1,9 +1,57 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { type Appointment } from '@/lib/types';
+import { type Appointment, type Doctor } from '@/lib/types';
+import { doctors as initialDoctors } from '@/lib/doctors';
+
 
 const APPOINTMENTS_STORAGE_KEY = 'indoreCareAppointments';
+const DOCTORS_STORAGE_KEY = 'indoreCareDoctors';
+
+export function useDoctors() {
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    try {
+      const storedDoctors = localStorage.getItem(DOCTORS_STORAGE_KEY);
+      if (storedDoctors) {
+        setDoctors(JSON.parse(storedDoctors));
+      } else {
+        setDoctors(initialDoctors);
+        localStorage.setItem(DOCTORS_STORAGE_KEY, JSON.stringify(initialDoctors));
+      }
+    } catch (error) {
+      console.error('Failed to parse doctors from localStorage', error);
+      setDoctors(initialDoctors);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  const saveDoctors = useCallback((updatedDoctors: Doctor[]) => {
+    try {
+      setDoctors(updatedDoctors);
+      localStorage.setItem(DOCTORS_STORAGE_KEY, JSON.stringify(updatedDoctors));
+    } catch (error) {
+      console.error('Failed to save doctors to localStorage', error);
+    }
+  }, []);
+  
+  const addDoctor = useCallback((newDoctorData: Omit<Doctor, 'id'>) => {
+    const newDoctor: Doctor = {
+      ...newDoctorData,
+      id: new Date().getTime().toString(), 
+    };
+    const updatedDoctors = [...doctors, newDoctor];
+    saveDoctors(updatedDoctors);
+    return newDoctor;
+
+  }, [doctors, saveDoctors]);
+
+  return { doctors, addDoctor, isLoading };
+}
+
 
 export function useAppointments() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);

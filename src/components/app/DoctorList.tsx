@@ -1,17 +1,30 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { Doctor } from '@/lib/types';
 import DoctorCard from './DoctorCard';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { doctors as staticDoctors, specializations as staticSpecializations } from '@/lib/doctors';
 
-interface DoctorListProps {
-  allDoctors: Doctor[];
-  allSpecializations: string[];
-}
+const DOCTORS_STORAGE_KEY = 'indoreCareDoctors';
 
-export default function DoctorList({ allDoctors, allSpecializations }: DoctorListProps) {
+
+export default function DoctorList({ allSpecializations }: { allDoctors: Doctor[], allSpecializations: string[] }) {
   const [selectedSpecialization, setSelectedSpecialization] = useState('All');
+  const [allDoctors, setAllDoctors] = useState<Doctor[]>(staticDoctors);
+
+  useEffect(() => {
+    const storedDoctors = localStorage.getItem(DOCTORS_STORAGE_KEY);
+    if (storedDoctors) {
+      try {
+        setAllDoctors(JSON.parse(storedDoctors));
+      } catch (e) {
+        console.error("Failed to parse doctors from storage", e);
+        setAllDoctors(staticDoctors);
+      }
+    }
+  }, []);
+
 
   const filteredDoctors = useMemo(() => {
     if (selectedSpecialization === 'All') {
