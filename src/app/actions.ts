@@ -28,11 +28,6 @@ export async function getVideoSummary(videoUrl: string) {
     }
   try {
     // NOTE: The underlying AI model may not be able to access all URLs.
-    // Using a placeholder response for demonstration.
-    if (process.env.NODE_ENV === 'development') {
-      await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate delay
-      return "This is a sample summary. The doctor in the video discusses modern techniques in their field, emphasizing patient comfort and successful outcomes. They appear knowledgeable and compassionate.";
-    }
     const result = await summarizeDoctorVideo({ videoUrl: validation.data });
     return result.summary;
   } catch (error) {
