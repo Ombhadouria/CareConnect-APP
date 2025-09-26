@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "doc1",
+      "description": "Dr. Sharma",
+      "imageUrl": "https://images.unsplash.com/photo-1673865641073-4479f93a7776?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkb2N0b3IlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg4MDMwMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doc2",
+      "description": "Dr. Verma",
+      "imageUrl": "https://images.unsplash.com/photo-1758691463384-771db2f192b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkb2N0b3IlMjBzbWlsaW5nfGVufDB8fHx8MTc1ODc4NjQwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor smiling"
+    },
+    {
+      "id": "doc3",
+      "description": "Dr. Gupta",
+      "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwaHlzaWNpYW58ZW58MHx8fHwxNzU4ODc4MTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "physician"
+    },
+    {
+      "id": "doc4",
+      "description": "Dr. Singh",
+      "imageUrl": "https://images.unsplash.com/photo-1666886573699-f1964bcc9ebe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtZWRpY2FsJTIwcHJvZmVzc2lvbmFsfGVufDB8fHx8MTc1ODgyNDc3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical professional"
+    },
+    {
+      "id": "doc5",
+      "description": "Dr. Jain",
+      "imageUrl": "https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGRvY3RvcnxlbnwwfHx8fDE3NTg4MTE1OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman doctor"
+    },
+    {
+      "id": "doc6",
+      "description": "Dr. Khan",
+      "imageUrl": "https://images.unsplash.com/photo-1551190822-a9333d879b1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdXJnZW9ufGVufDB8fHx8MTc1ODg3ODEzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "surgeon"
+    }
+  ]
 }

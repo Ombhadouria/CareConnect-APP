@@ -1,0 +1,42 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Stethoscope, Phone } from 'lucide-react';
+import type { Doctor } from '@/lib/types';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import VideoSummary from './VideoSummary';
+
+interface DoctorCardProps {
+  doctor: Doctor;
+}
+
+export default function DoctorCard({ doctor }: DoctorCardProps) {
+  return (
+    <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+      <CardHeader className="flex-row items-center gap-4">
+        <Avatar className="h-16 w-16">
+          <AvatarImage src={doctor.imageUrl} alt={doctor.name} data-ai-hint={doctor.imageHint} />
+          <AvatarFallback>{doctor.name.charAt(0)}</AvatarFallback>
+        </Avatar>
+        <div className="flex-1">
+          <CardTitle className="font-headline text-xl">{doctor.name}</CardTitle>
+          <Badge variant="secondary" className="mt-1">{doctor.specialization}</Badge>
+        </div>
+      </CardHeader>
+      <CardContent className="flex-grow space-y-2">
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <Phone className="h-4 w-4 text-accent" />
+          <span>{doctor.contact}</span>
+        </div>
+        {doctor.videoUrl && <VideoSummary videoUrl={doctor.videoUrl} />}
+      </CardContent>
+      <CardFooter>
+        <Button asChild className="w-full bg-accent hover:bg-accent/90">
+          <Link href={`/book-appointment/${doctor.id}`}>Book Appointment</Link>
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}

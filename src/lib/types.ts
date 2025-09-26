@@ -1,0 +1,17 @@
+export type Doctor = {
+  id: string;
+  name: string;
+  specialization: string;
+  contact: string;
+  imageUrl: string;
+  imageHint: string;
+  videoUrl?: string;
+};
+
+export type Appointment = {
+  id: string;
+  doctor: Doctor;
+  patientName: string;
+  date: string; // Stored as ISO string
+  time: string;
+};
