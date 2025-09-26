@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { HeartPulse, Menu, UserPlus } from 'lucide-react';
+import { HeartPulse, Menu, UserPlus, LogIn } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -47,8 +47,9 @@ export function AppHeader() {
           ))}
         </nav>
         <div className="flex flex-1 items-center justify-end gap-2">
-           <nav className="hidden md:flex">
+           <nav className="hidden md:flex items-center gap-4">
              <NavLink href="/add-doctor" label="Add Profile" icon={UserPlus} />
+             <NavLink href="/login" label="Login" icon={LogIn} />
            </nav>
           <div className="flex items-center justify-end md:hidden">
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -68,6 +69,7 @@ export function AppHeader() {
                     <NavLink key={link.href} {...link} />
                   ))}
                    <NavLink href="/add-doctor" label="Add Profile" icon={UserPlus} />
+                   <NavLink href="/login" label="Login" icon={LogIn} />
                 </div>
               </SheetContent>
             </Sheet>
