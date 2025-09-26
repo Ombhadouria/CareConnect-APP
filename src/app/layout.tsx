@@ -3,10 +3,11 @@ import { Toaster } from '@/components/ui/toaster';
 import { AppHeader } from '@/components/app/AppHeader';
 import { AuthProvider } from '@/context/AuthContext';
 import './globals.css';
+import { UserProvider } from '@/context/UserContext';
 
 export const metadata: Metadata = {
   title: 'CareConnect',
-  description: 'Find and book appointments with doctors in Indore.',
+  description: 'Find and book appointments with doctors in India.',
 };
 
 export default function RootLayout({
@@ -25,13 +26,15 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col">
-        <AuthProvider>
-          <AppHeader />
-          <main className="flex-1 container mx-auto px-4 py-8">
-            {children}
-          </main>
-          <Toaster />
-        </AuthProvider>
+        <UserProvider>
+          <AuthProvider>
+            <AppHeader />
+            <main className="flex-1 container mx-auto px-4 py-8">
+              {children}
+            </main>
+            <Toaster />
+          </AuthProvider>
+        </UserProvider>
       </body>
     </html>
   );

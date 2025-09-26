@@ -2,11 +2,12 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import type { UserProfile } from '@/lib/types';
+import { useUser } from '@/hooks/useUser';
 
 interface AuthContextType {
   isAuthenticated: boolean;
-  login: () => void;
+  login: (user: Partial<UserProfile>) => void;
   logout: () => void;
   isLoading: boolean;
 }
@@ -14,10 +15,14 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const AUTH_KEY = 'careconnect_auth';
+const USER_PROFILE_STORAGE_KEY = 'careconnectUserProfile';
+
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const { updateUser } = useUser();
+
 
   useEffect(() => {
     try {
@@ -32,14 +37,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const login = () => {
+  const login = (user: Partial<UserProfile>) => {
     setIsAuthenticated(true);
     localStorage.setItem(AUTH_KEY, JSON.stringify(true));
+    updateUser(user);
+    // Also save the user profile for login persistence
+    localStorage.setItem(USER_PROFILE_STORAGE_KEY, JSON.stringify(user));
   };
 
   const logout = () => {
     setIsAuthenticated(false);
     localStorage.removeItem(AUTH_KEY);
+    // Optionally clear user profile on logout
+    // localStorage.removeItem(USER_PROFILE_STORAGE_KEY);
   };
 
   return (

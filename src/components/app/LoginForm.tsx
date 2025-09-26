@@ -17,6 +17,8 @@ const formSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters.'),
 });
 
+const USER_PROFILE_STORAGE_KEY = 'careconnectUserProfile';
+
 export default function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
@@ -33,22 +35,31 @@ export default function LoginForm() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     startTransition(() => {
-      // NOTE: This is a mock login. In a real app, you'd call an auth service.
-      const mockEmail = 'test@example.com';
-      const mockPassword = 'password123';
+      try {
+        const storedUser = localStorage.getItem(USER_PROFILE_STORAGE_KEY);
+        // Fallback to default credentials if nothing is in storage
+        const userCredentials = storedUser 
+          ? JSON.parse(storedUser) 
+          : { email: 'test@example.com', password: 'password123' };
 
-      if (values.email === mockEmail && values.password === mockPassword) {
-        console.log('Login attempt:', values);
-        login();
+        if (values.email === userCredentials.email && values.password === userCredentials.password) {
+          login(userCredentials);
+          toast({
+            title: 'Login Successful!',
+            description: 'Welcome back!',
+          });
+          router.replace('/doctors');
+        } else {
+          toast({
+            title: 'Login Failed',
+            description: 'Incorrect email or password. Please try again.',
+            variant: 'destructive',
+          });
+        }
+      } catch (error) {
         toast({
-          title: 'Login Successful!',
-          description: 'Welcome back!',
-        });
-        router.replace('/doctors');
-      } else {
-        toast({
-          title: 'Login Failed',
-          description: 'Incorrect email or password. Please try again.',
+          title: 'Login Error',
+          description: 'An unexpected error occurred. Please try again.',
           variant: 'destructive',
         });
       }

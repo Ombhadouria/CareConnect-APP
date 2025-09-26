@@ -27,4 +27,5 @@ export type UserProfile = {
   email: string;
   phone: string;
   address: string;
+  password?: string;
 };
