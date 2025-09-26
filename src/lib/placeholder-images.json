@@ -35,6 +35,78 @@
       "description": "Dr. Salil Bhargava",
       "imageUrl": "https://images.unsplash.com/photo-1588776813941-dcf9c55e84d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdXJnZW9ufGVufDB8fHx8MTc1ODg3ODEzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "surgeon"
+    },
+    {
+      "id": "doc7",
+      "imageUrl": "https://images.unsplash.com/photo-1659353887804-fc7f9313021a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkb2N0b3IlMjBjYXJkaW9sb2dpc3R8ZW58MHx8fHwxNzU4ODc4OTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor cardiologist",
+      "description": "Dr. Ankur Gahlot"
+    },
+    {
+      "id": "doc8",
+      "imageUrl": "https://images.unsplash.com/photo-1659353885824-1199aeeebfc6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkb2N0b3IlMjBjYXJkaW9sb2dpc3R8ZW58MHx8fHwxNzU4ODc4OTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor cardiologist",
+      "description": "Dr. Priyamvada Singh"
+    },
+    {
+      "id": "doc9",
+      "imageUrl": "https://images.unsplash.com/photo-1659353888306-e06177765540?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkb2N0b3IlMjBuZXVyb2xvZ2lzdHxlbnwwfHx8fDE3NTg4Nzg5NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor neurologist",
+      "description": "Dr. Alok Mandliya"
+    },
+    {
+      "id": "doc10",
+      "imageUrl": "https://images.unsplash.com/photo-1659353888352-5dbb14b80eca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkb2N0b3IlMjBuZXVyb2xvZ2lzdHxlbnwwfHx8fDE3NTg4Nzg5NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor neurologist",
+      "description": "Dr. Jyoti Sureka"
+    },
+    {
+      "id": "doc11",
+      "imageUrl": "https://images.unsplash.com/photo-1691934338633-178293da4a99?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkb2N0b3IlMjBzdXJnZW9ufGVufDB8fHx8MTc1ODg3ODk1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor surgeon",
+      "description": "Dr. Tanay Padgaonkar"
+    },
+    {
+      "id": "doc12",
+      "imageUrl": "https://images.unsplash.com/photo-1691934286120-8332dfcc0cb3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkb2N0b3IlMjBzdXJnZW9ufGVufDB8fHx8MTc1ODg3ODk1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor surgeon",
+      "description": "Dr. Ashish Agrawal"
+    },
+    {
+      "id": "doc13",
+      "imageUrl": "https://images.unsplash.com/photo-1642975967602-653d378f3b5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkb2N0b3IlMjBkZXJtYXRvbG9naXN0fGVufDB8fHx8MTc1ODg3ODk1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor dermatologist",
+      "description": "Dr. Sunil Kumar"
+    },
+    {
+      "id": "doc14",
+      "imageUrl": "https://images.unsplash.com/photo-1565090567208-c8038cfcf6cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkb2N0b3IlMjBkZXJtYXRvbG9naXN0fGVufDB8fHx8MTc1ODg3ODk1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor dermatologist",
+      "description": "Dr. Nidhi Gupta"
+    },
+    {
+      "id": "doc15",
+      "imageUrl": "https://images.unsplash.com/photo-1758691462666-6470b740f544?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkb2N0b3IlMjBwZWRpYXRyaWNpYW58ZW58MHx8fHwxNzU4ODc4OTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor pediatrician",
+      "description": "Dr. Priyanka Singh"
+    },
+    {
+      "id": "doc16",
+      "imageUrl": "https://images.unsplash.com/photo-1632053005736-6bd9cfc4daf9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkb2N0b3IlMjBwZWRpYXRyaWNpYW58ZW58MHx8fHwxNzU4ODc4OTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor pediatrician",
+      "description": "Dr. Ravi Dosi"
+    },
+    {
+      "id": "doc17",
+      "imageUrl": "https://images.unsplash.com/photo-1606812828454-e8a3c28b6e78?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkb2N0b3IlMjBwaHlzaWNpYW58ZW58MHx8fHwxNzU4ODc4OTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor physician",
+      "description": "Dr. Manish Jain"
+    },
+    {
+      "id": "doc18",
+      "imageUrl": "https://images.unsplash.com/photo-1663182107973-abb58c2c13e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZG9jdG9yJTIwcGh5c2ljaWFufGVufDB8fHx8MTc1ODg3ODk1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor physician",
+      "description": "Dr. Anita Sharma"
     }
   ]
 }
