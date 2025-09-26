@@ -10,7 +10,7 @@ import { useState } from 'react';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/doctors', label: 'Find a Doctor' },
+  { href: '/symptom-checker', label: 'Symptom Checker' },
   { href: '/schedule', label: 'My Schedule' },
 ];
 
@@ -36,7 +36,7 @@ export function AppHeader() {
       <div className="container flex h-14 items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <HeartPulse className="h-6 w-6 text-primary" />
-          <span className="font-bold font-headline">IndoreCare</span>
+          <span className="font-bold font-headline">CareConnect</span>
         </Link>
         <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
           {navLinks.map((link) => (
@@ -55,7 +55,7 @@ export function AppHeader() {
               <div className="flex flex-col space-y-4 p-4">
                 <Link href="/" className="mr-6 flex items-center space-x-2" onClick={() => setIsMobileMenuOpen(false)}>
                   <HeartPulse className="h-6 w-6 text-primary" />
-                  <span className="font-bold font-headline">IndoreCare</span>
+                  <span className="font-bold font-headline">CareConnect</span>
                 </Link>
                 {navLinks.map((link) => (
                   <NavLink key={link.href} {...link} />

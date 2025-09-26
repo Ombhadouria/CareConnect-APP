@@ -4,7 +4,7 @@ import { AppHeader } from '@/components/app/AppHeader';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'IndoreCare',
+  title: 'CareConnect',
   description: 'Find and book appointments with doctors in Indore.',
 };
 
