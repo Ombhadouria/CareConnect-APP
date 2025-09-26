@@ -14,4 +14,5 @@ export type Appointment = {
   patientName: string;
   date: string; // Stored as ISO string
   time: string;
+  reminderShown?: boolean;
 };
