@@ -5,8 +5,8 @@ import { type Appointment, type Doctor } from '@/lib/types';
 import { doctors as initialDoctors } from '@/lib/doctors';
 
 
-const APPOINTMENTS_STORAGE_KEY = 'indoreCareAppointments';
-const DOCTORS_STORAGE_KEY = 'indoreCareDoctors';
+const APPOINTMENTS_STORAGE_KEY = 'careconnectAppointments';
+const DOCTORS_STORAGE_KEY = 'careconnectDoctors';
 
 export function useDoctors() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);

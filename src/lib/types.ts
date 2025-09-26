@@ -20,3 +20,11 @@ export type Appointment = {
   time: string;
   reminderShown?: boolean;
 };
+
+
+export type UserProfile = {
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+};
