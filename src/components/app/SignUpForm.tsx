@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -42,7 +43,7 @@ export default function SignUpForm() {
                 title: 'Account Created!',
                 description: 'Welcome to CareConnect!',
             });
-            router.replace('/dashboard');
+            router.replace('/doctors');
         });
     }
 
