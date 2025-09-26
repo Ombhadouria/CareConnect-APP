@@ -2,6 +2,7 @@
 
 import { suggestDoctorsBasedOnSymptoms } from '@/ai/flows/suggest-doctors-based-on-symptoms';
 import { summarizeDoctorVideo } from '@/ai/flows/summarize-doctor-video';
+import { getHealthNews as getHealthNewsFlow } from '@/ai/flows/get-health-news';
 import { z } from 'zod';
 
 const symptomSchema = z.string().min(10, "Please describe your symptoms in at least 10 characters.");
@@ -33,5 +34,15 @@ export async function getVideoSummary(videoUrl: string) {
   } catch (error) {
     console.error(error);
     return "Sorry, we couldn't generate a summary for this video. It might be inaccessible or in an unsupported format.";
+  }
+}
+
+export async function getHealthNews() {
+  try {
+    const result = await getHealthNewsFlow();
+    return result;
+  } catch (error) {
+    console.error(error);
+    throw new Error("Sorry, we couldn't fetch health news at the moment. Please try again later.");
   }
 }
