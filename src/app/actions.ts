@@ -2,7 +2,6 @@
 
 import { suggestDoctorsBasedOnSymptoms } from '@/ai/flows/suggest-doctors-based-on-symptoms';
 import { summarizeDoctorVideo } from '@/ai/flows/summarize-doctor-video';
-import { getHealthNews as getHealthNewsFlow } from '@/ai/flows/get-health-news';
 import { textToSpeech as textToSpeechFlow } from '@/ai/flows/text-to-speech';
 import { z } from 'zod';
 
@@ -37,17 +36,6 @@ export async function getVideoSummary(videoUrl: string) {
     return "Sorry, we couldn't generate a summary for this video. It might be inaccessible or in an unsupported format.";
   }
 }
-
-export async function getHealthNews() {
-  try {
-    const result = await getHealthNewsFlow();
-    return result;
-  } catch (error) {
-    console.error(error);
-    throw new Error("Sorry, we couldn't fetch health news at the moment. Please try again later.");
-  }
-}
-
 
 export async function textToSpeech(text: string) {
     if (!text) {

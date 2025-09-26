@@ -155,6 +155,12 @@
       "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGRvY3RvcnxlbnwwfHx8fDE3NTg4MTE1OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman doctor",
       "description": "Dr. Meera Iyer - Ahmedabad"
+    },
+    {
+      "id": "doc-fallback",
+      "imageUrl": "https://images.unsplash.com/photo-1622253692010-333f2da60710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2N0b3J8ZW58MHx8fHwxNzU4ODgyMjk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor",
+      "description": "Fallback doctor image"
     }
   ]
 }

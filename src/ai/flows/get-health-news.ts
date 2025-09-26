@@ -1,4 +1,6 @@
 'use server';
+// This file is no longer used for fetching health news as it has been replaced with a static list.
+// It is kept for reference purposes.
 
 /**
  * @fileOverview A Genkit flow to get recent health news.

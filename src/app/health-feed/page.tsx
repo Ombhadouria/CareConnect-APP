@@ -11,21 +11,10 @@ function HealthFeedPage() {
       <div className="text-center">
         <h1 className="text-4xl font-bold font-headline text-primary">Health Feed</h1>
         <p className="text-muted-foreground mt-2 text-lg">
-          Latest news and articles on health and wellness.
+          A curated selection of recent news and developments in health and medicine.
         </p>
       </div>
-
-      <Card className="shadow-lg">
-        <CardHeader>
-          <CardTitle className="font-headline">This Week's Health News</CardTitle>
-          <CardDescription>
-            Catch up on the latest updates in the world of health, powered by AI.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <HealthFeed />
-        </CardContent>
-      </Card>
+      <HealthFeed />
     </div>
   );
 }
